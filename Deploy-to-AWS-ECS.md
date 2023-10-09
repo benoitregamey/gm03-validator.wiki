@@ -29,7 +29,7 @@ aws configure set default.region eu-central-1
 2. Create an ecs docker context and select it
 ```
 docker context create ecs myecscontext
-docker contect use myecscontext
+docker context use myecscontext
 ```
 Check all contexts
 ```
