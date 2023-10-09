@@ -39,4 +39,15 @@ Delete a context
 ```
 docker context rm myecscontext
 ```
-3. 
+3. Build and run the stack on aws ecs. You can specify a `docker-compose.yml` file with the `-f` tag if you have 2 different files (e.g. one for local development and one for deploying on aws)
+```
+docker compose -f docker-compose-aws.yml up
+```
+Check all running services
+```
+docker compose -f docker-compose-aws.yml ps
+```
+Stop and delete the entire stack
+```
+docker compose -f docker-compose-aws.yml down
+```
