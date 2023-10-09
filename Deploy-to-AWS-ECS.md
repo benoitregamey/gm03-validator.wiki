@@ -1,2 +1,42 @@
-####  Create docker image
-gfdhngfd
+### Build Docker Image
+Make sure to build a docker image based on the same os/platform as AWS ECS (i.e. linux/amd64). You need to specify that when you have a different local OS (e.g. apple arm chip m1/m2)
+```
+docker build --platform linux/amd64 -t gm03-validator-web:latest .
+``` 
+We actually need only one image since the web and worker (celery) service uses the same image.
+
+### Push the image to AWS ECR
+Go to AWS ECR, create a new repository if needed and follow the procedure to push a local docker image.
+
+### Update the docker-compose.yml
+Since AWS ECS will pull a docker image from ECR, we need to replace the statements in the `docker-compose.yml` file that build the image from a `Dockerfile.yml` by giving the name of the image stored in ECR.
+
+Replace 
+```yml
+build:
+  context: "."
+```
+By
+```yml
+image: name-of-image-on-aws-ecr
+```
+
+### Build the entire stack on aws ecs with docker cli
+1. Set up default aws region to be sure to build the stack on the desired region
+```
+aws configure set default.region eu-central-1 
+```
+2. Create an ecs docker context and select it
+```
+docker context create ecs myecscontext
+docker contect use myecscontext
+```
+Check all contexts
+```
+docker context ls
+```
+Delete a context
+```
+docker context rm myecscontext
+```
+3. 
