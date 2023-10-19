@@ -40,6 +40,8 @@ Delete a context
 docker context rm myecscontext
 ```
 3. Build and run the stack on aws ecs. You can specify a `docker-compose.yml` file with the `-f` tag if you have 2 different files (e.g. one for local development and one for deploying on aws)
+
+⚠️ If you have a private container in ECR, you need to retrieve an authentication token and authenticate your Docker client to your registry first. Go to AWS ECR and follow push instricution to know how to authenticate. ⚠️ 
 ```
 docker compose -f docker-compose-aws.yml up
 ```
